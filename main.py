@@ -1,28 +1,32 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 from dotenv import load_dotenv
 from groq import Groq
 import os
- 
+
 load_dotenv()
  
 token_groq = os.getenv("TOKEN_API")
 client = Groq(api_key=token_groq)
+
  
 app = Flask(__name__)
- 
+secret_key = os.getenv("FL SE", "for_stundent")
  
 @app.route("/", methods=["GET", "POST"])
 def home():
  
     answer = ""
     mode = "low"
+
  
     if request.method == "POST":
  
         text = request.form.get("quest")
         mode = request.form.get("mode", "low")
         role = request.form.get("role") # берем значение из html
-        size = request.form.get("size", "short")
+        size = request.form.get("size", "короткий")
+        language = request.form.get("language", "русский")
+        language_style = request.form.get("language_style", "разговорный")
  
  
         if role == 'programming':
@@ -39,9 +43,9 @@ def home():
             context = "Ты самый компетентный юрист, который разберается в законах Республики Казахстан и можешь грамотно проконсультировать"
         else:
             context = "Сделай глубокий анализ перед отправкой сообщения"
-            
- 
-        promt = f"{context}. {text}. Длинна ответа:{size}"
+
+
+        promt = f"{context}. {text}. Длинна ответа: {size}. Язык ответа: {language}. Стиль ответа: {language_style}"
         
         if mode not in ["low", "medium", "high"]:
             mode = "low"

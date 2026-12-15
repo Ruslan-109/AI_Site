@@ -263,22 +263,84 @@
  
             <select name="size" id="size">
  
-                <option value="short"
+                <option value="короткий"
                     {% if size == "короткий" %}selected{% endif %}>
                     Short — короткий
                 </option>
  
-                <option value="average"
+                <option value="средний"
                     {% if size == "средний" %}selected{% endif %}>
                     Average — средний
                 </option>
  
-                <option value="long"
+                <option value="длиный"
                     {% if size == "длиный" %}selected{% endif %}>
                     Long — длиный
                 </option>
  
             </select>
+
+            <label for="language">
+                Выберите язык ответа AI
+            </label>
+ 
+            <select name="language" id="language">
+ 
+                <option value="Русский"
+                    {% if language == "Русский" %}selected{% endif %}>
+                    Русский
+                </option>
+ 
+                <option value="Казахский"
+                    {% if language == "Казахский" %}selected{% endif %}>
+                    Казахский
+                </option>
+ 
+                <option value="Английский"
+                    {% if language == "Английский" %}selected{% endif %}>
+                    Английский
+                </option>
+                
+                <option value="Французкий"
+                    {% if language == "Французкий" %}selected{% endif %}>
+                    Французский
+                </option>
+                
+                <option value="Японский"
+                    {% if mode == "Японский" %}selected{% endif %}>
+                    Японский
+                </option>
+
+            </select>
+
+            <label for="language_style">
+                Речевой стиль ответа AI
+            </label>
+            
+            <select name="language_style" id="language_style">
+ 
+                <option value="разговорный"
+                    {% if language_style == "разговорный" %}selected{% endif %}>
+                    Разговорный
+                </option>
+ 
+                <option value="деловой"
+                    {% if language_style == "деловой" %}selected{% endif %}>
+                    Деловой
+                </option>
+ 
+                <option value="научный"
+                    {% if language_style == "научный" %}selected{% endif %}>
+                    Научный
+                </option>
+
+                <option value="смешной"
+                    {% if language_style == "смешной" %}selected{% endif %}>
+                    Смешной
+                </option>
+            
+            </select>
+
  
             <div class="input-row">
  
